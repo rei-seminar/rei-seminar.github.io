@@ -455,7 +455,7 @@ dl.ov dd small{display:block;color:var(--sub);font-size:14px}
  const day=(d,[t,k])=>`<div class="day${k==='豚実習'?' pig':''}"><b>${d}</b><p>${t}</p><span>${k}</span></div>`;
  document.getElementById('sessions').innerHTML=S.map(([t,d,n,sa,su])=>`<article class="sess"><div class="no">${fan(n)}<span>${n}</span><small>第${n}回</small></div><div><h3>${t}</h3><p class="note" style="margin:6px 0 0;font-family:var(--jost)">${d}</p></div><div class="days">${day('Sat',sa)}${day('Sun',su)}</div></article>`).join('');
 
- const P=[['石川 知弘','石川歯科','静岡県浜松市','ishikawa_e'],['北島 一','','静岡県浜松市','kitajima_cut'],['片山','宇治山田歯科','三重県伊勢市','katayama_e'],['小川','','東京都','ogawa_e'],['大杉 和輝','大杉歯科医院','三重県津市','osugi_e']];
+ const P=[['石川 知弘','石川歯科','静岡県浜松市','ishikawa_f'],['北島 一','','静岡県浜松市','kitajima_cut'],['片山','宇治山田歯科','三重県伊勢市','katayama_f'],['小川','','東京都','ogawa_f'],['大杉 和輝','大杉歯科医院','三重県津市','osugi_f']];
  document.getElementById('people').innerHTML=P.map(([n,o,a,f],i)=>`<div class="person"><figure><img src="${f}.jpg" alt="${n}" loading="lazy"></figure><h3>${n}</h3><p>${o?o+'<br>':''}${a}</p></div>${i===1?'<i class="brk"></i>':''}`).join('');
 
  const li=a=>a.map(([n,d])=>`<li><span>${n}</span><b>${d}</b></li>`).join('');

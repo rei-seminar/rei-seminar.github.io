@@ -223,7 +223,7 @@ h2{font-size:clamp(28px,4vw,44px)}
   <p class="say">REIでは、講師も一人の臨床家として学び続けています。長い臨床歴をもつ先生から基本を学び直し、最新のエビデンスを重ね、日々の診療で確かめる。受講される先生方にも、ともに高みを目指す仲間として加わっていただきたいと考えています。</p>
   <div class="gens">
    <div class="gen" style="--w:28%;--c:#f06248"><svg viewBox="-30 -30 60 60" data-mark="3" aria-hidden="true"></svg><small>Mentors</small><b>石川 知弘・北島 一</b><span>長期経過に裏づけられた深い知見と、高い技術。この会の土台です。</span></div>
-   <div class="gen" style="--w:52%;--c:#f38b76"><svg viewBox="-30 -30 60 60" data-mark="6" aria-hidden="true"></svg><small>Faculty</small><b>小川・片山・大杉</b><span>師の臨床に最新のエビデンスを重ね、日々の診療で実践しています。</span></div>
+   <div class="gen" style="--w:52%;--c:#f38b76"><svg viewBox="-30 -30 60 60" data-mark="6" aria-hidden="true"></svg><small>Faculty</small><b>片山・小川・大杉</b><span>師の臨床に最新のエビデンスを重ね、日々の診療で実践しています。</span></div>
    <div class="gen" style="--w:76%;--c:#f6b4a5"><svg viewBox="-30 -30 60 60" data-mark="9" aria-hidden="true"></svg><small>Members</small><b>受講される先生方</b><span>学んだことを自分の診療室で再現し、症例を持ち寄って磨き合います。</span></div>
    <div class="gen" style="--w:100%;--c:#ffffff"><svg viewBox="-30 -30 60 60" data-mark="12" aria-hidden="true"></svg><small>Next generation</small><b>次の世代</b><span>やがて教える側に加わり、築かれた土台をさらに高いところへ運びます。</span></div>
   </div>
@@ -309,6 +309,10 @@ h2{font-size:clamp(28px,4vw,44px)}
 .person p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
 @media(max-width:900px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.people{display:flex;flex-wrap:wrap;justify-content:center;--g:clamp(12px,2vw,24px);gap:var(--g);max-width:960px;margin-inline:auto}
+.person{flex:0 0 calc((100% - 2*var(--g))/3)}
+.people .brk{flex-basis:100%;height:0}
+@media(max-width:520px){.person{flex-basis:calc((100% - var(--g))/2)}}
 </style>
 <section class="band fac" id="faculty">
  <div class="wrap">
@@ -451,8 +455,8 @@ dl.ov dd small{display:block;color:var(--sub);font-size:14px}
  const day=(d,[t,k])=>`<div class="day${k==='豚実習'?' pig':''}"><b>${d}</b><p>${t}</p><span>${k}</span></div>`;
  document.getElementById('sessions').innerHTML=S.map(([t,d,n,sa,su])=>`<article class="sess"><div class="no">${fan(n)}<span>${n}</span><small>第${n}回</small></div><div><h3>${t}</h3><p class="note" style="margin:6px 0 0;font-family:var(--jost)">${d}</p></div><div class="days">${day('Sat',sa)}${day('Sun',su)}</div></article>`).join('');
 
- const P=[['石川 知弘','石川歯科','静岡県浜松市','ishikawa'],['北島 一','','静岡県浜松市','kitajima'],['小川','','東京都','ogawa'],['片山','宇治山田歯科','三重県伊勢市','katayama'],['大杉 和輝','大杉歯科医院','三重県津市','osugi']];
- document.getElementById('people').innerHTML=P.map(([n,o,a,f])=>`<div class="person"><figure><img src="${f}.jpg" alt="${n}" loading="lazy"></figure><h3>${n}</h3><p>${o?o+'<br>':''}${a}</p></div>`).join('');
+ const P=[['石川 知弘','石川歯科','静岡県浜松市','ishikawa'],['北島 一','','静岡県浜松市','kitajima'],['片山','宇治山田歯科','三重県伊勢市','katayama'],['小川','','東京都','ogawa'],['大杉 和輝','大杉歯科医院','三重県津市','osugi']];
+ document.getElementById('people').innerHTML=P.map(([n,o,a,f],i)=>`<div class="person"><figure><img src="${f}.jpg" alt="${n}" loading="lazy"></figure><h3>${n}</h3><p>${o?o+'<br>':''}${a}</p></div>${i===1?'<i class="brk"></i>':''}`).join('');
 
  const li=a=>a.map(([n,d])=>`<li><span>${n}</span><b>${d}</b></li>`).join('');
  document.getElementById('y27').innerHTML=li([['第1回','4.17–18'],['第2回','6.26–27'],['第3回','8.28–29'],['第4回','10.23–24'],['第5回','12.11–12'],['第6回（2028年）','2.19–20']]);
